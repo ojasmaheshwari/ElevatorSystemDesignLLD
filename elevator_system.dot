@@ -1,0 +1,41 @@
+digraph ElevatorSystem {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11, shape=record, style=filled, fillcolor="#FFFFFF", color="#444444"];
+    edge [fontname="Helvetica", fontsize=10, color="#444444"];
+
+    label="Elevator System";
+    labelloc=t;
+    fontsize=20;
+
+    Direction [
+        fillcolor="#FFF3E0"
+        label="{Direction\n\<\<enum\>\>|UP\lDOWN\lIDLE\l}"
+    ];
+
+    Request [
+        fillcolor="#E3F2FD"
+        label="{Request|sourceFloor: int\ldestinationFloor: int\ldirection: Direction\l|+ getSourceFloor(): int\l+ getDestinationFloor(): int\l+ getDirection(): Direction\l}"
+    ];
+
+    Elevator [
+        fillcolor="#E3F2FD"
+        label="{Elevator|id: int\lcurrentFloor: int\ldirection: Direction\lupStops: TreeSet\ldownStops: TreeSet\ldoorOpen: boolean\lcapacity: int\l|+ addRequest(Request)\l+ move()\l+ hasStops(): boolean\l}"
+    ];
+
+    ElevatorController [
+        fillcolor="#E8F5E9"
+        label="{ElevatorController|elevators: List\<Elevator\>\ltotalFloors: int\l|+ handleRequest(Request)\l- findBestElevator(Request)\l+ run()\l}"
+    ];
+
+    Main [
+        fillcolor="#F3E5F5"
+        label="{Main||+ main(String[] args)\l}"
+    ];
+
+    ElevatorController -> Elevator [label="  1..*", arrowhead=diamond];
+    ElevatorController -> Request [label="  uses", style=dashed];
+    Request -> Direction [label="  has"];
+    Elevator -> Direction [label="  has"];
+    Main -> ElevatorController [label="  creates"];
+}
